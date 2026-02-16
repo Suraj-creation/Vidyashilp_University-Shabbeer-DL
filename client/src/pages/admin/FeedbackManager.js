@@ -159,18 +159,13 @@ const FeedbackManager = () => {
               <div className="fm-card-header" onClick={() => toggleExpand(fb._id)}>
                 <div className="fm-card-left">
                   {!fb.isRead && <span className="fm-unread-dot" />}
-                  <div className="fm-avatar">
-                    {fb.userName?.charAt(0)?.toUpperCase() || '?'}
-                  </div>
                   <div className="fm-card-meta">
-                    <span className="fm-card-name">{fb.userName}</span>
-                    <span className="fm-card-email">{fb.userEmail}</span>
+                    <span className={`fm-badge fm-badge-${fb.category?.toLowerCase().replace(/\s/g, '-')}`}>
+                      {fb.category}
+                    </span>
                   </div>
                 </div>
                 <div className="fm-card-right">
-                  <span className={`fm-badge fm-badge-${fb.category?.toLowerCase().replace(/\s/g, '-')}`}>
-                    {fb.category}
-                  </span>
                   <span className="fm-card-date">{formatDate(fb.createdAt)}</span>
                   {expandedId === fb._id ? <FiChevronUp /> : <FiChevronDown />}
                 </div>

@@ -3,17 +3,15 @@ const mongoose = require('mongoose');
 const FeedbackSchema = new mongoose.Schema({
   user: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
-    required: true
+    ref: 'User'
   },
   userName: {
     type: String,
-    required: true,
-    trim: true
+    trim: true,
+    default: 'Anonymous'
   },
   userEmail: {
     type: String,
-    required: true,
     trim: true
   },
   course: {
@@ -57,6 +55,6 @@ const FeedbackSchema = new mongoose.Schema({
 // Index for faster queries
 FeedbackSchema.index({ createdAt: -1 });
 FeedbackSchema.index({ isRead: 1 });
-FeedbackSchema.index({ user: 1 });
+
 
 module.exports = mongoose.model('Feedback', FeedbackSchema);
