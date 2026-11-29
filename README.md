@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/readme/project-mark.svg" alt="Vidyashilp University · Deep Learning Course project mark" width="112">
+  <img src="docs/readme/project-art.webp" alt="Student course tray organizing lectures, assignments, and resources" width="220">
 </p>
 
 <h1 align="center">Vidyashilp University · Deep Learning Course</h1>
